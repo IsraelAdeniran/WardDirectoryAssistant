@@ -1,0 +1,1309 @@
+{
+  "started": "2026-12-11T16:11:57.116773",
+  "conditions": [
+    "hosted"
+  ],
+  "runs": [
+    {
+      "case_id": "C01",
+      "condition": "hosted",
+      "score": "correct",
+      "case": {
+        "id": "C01",
+        "use_case": "organisation",
+        "category": "clear",
+        "request": "Contact details for Oakview Nursing Home",
+        "expected_kind": "answer",
+        "expected_ids": [
+          "ORG-001"
+        ]
+      },
+      "run": {
+        "request": "Contact details for Oakview Nursing Home",
+        "mode": "Hosted Gemma 4 26B",
+        "outcome": {
+          "kind": "answer",
+          "message": "Oakview Nursing Home (nursing home, Bishopstown). Fresh: last verified 16 days ago",
+          "record_ids": [
+            "ORG-001"
+          ],
+          "freshness": {
+            "ORG-001": "Fresh: last verified 16 days ago"
+          },
+          "fallback_contact": null,
+          "note": null
+        },
+        "steps": [
+          {
+            "number": 1,
+            "model": "Hosted Gemma 4 26B",
+            "reply_text": "{\"action\": \"search_directory\", \"arguments\": {\"query\": \"Oakview Nursing Home\", \"kind\": \"organisation\"}}",
+            "latency_ms": 6466,
+            "action": "search_directory",
+            "arguments": {
+              "query": "Oakview Nursing Home",
+              "kind": "organisation"
+            },
+            "result": {
+              "query": "Oakview Nursing Home",
+              "kind": "organisation",
+              "results": [
+                {
+                  "id": "ORG-001",
+                  "type": "organisation",
+                  "name": "Oakview Nursing Home (nursing home, Bishopstown)",
+                  "missing": [],
+                  "freshness": "Fresh: last verified 16 days ago"
+                },
+                {
+                  "id": "ORG-002",
+                  "type": "organisation",
+                  "name": "St Brigid's Nursing Home (nursing home, Ballincollig)",
+                  "missing": [],
+                  "freshness": "Fresh: last verified 65 days ago"
+                },
+                {
+                  "id": "ORG-007",
+                  "type": "organisation",
+                  "name": "Oakfield Nursing Home (nursing home, Carrigaline)",
+                  "missing": [],
+                  "freshness": "Stale: Last verified 188 days ago (limit 180)"
+                },
+                {
+                  "id": "ORG-008",
+                  "type": "organisation",
+                  "name": "Harbour View Nursing Home (nursing home, Cobh)",
+                  "missing": [
+                    "phone"
+                  ],
+                  "freshness": "Fresh: last verified 26 days ago"
+                },
+                {
+                  "id": "ORG-005",
+                  "type": "organisation",
+                  "name": "Lee Valley Home Care Services (home care, Ballincollig)",
+                  "missing": [],
+                  "freshness": "Fresh: last verified 34 days ago",
+                  "conflicts_with": [
+                    "ORG-011"
+                  ]
+                }
+              ]
+            },
+            "error": null
+          },
+          {
+            "number": 2,
+            "model": "Hosted Gemma 4 26B",
+            "reply_text": "{\"action\": \"final_answer\", \"arguments\": {\"record_id\": \"ORG-001\"}}",
+            "latency_ms": 4984,
+            "action": "final_answer",
+            "arguments": {
+              "record_id": "ORG-001"
+            },
+            "result": null,
+            "error": null
+          }
+        ],
+        "models_tried": [],
+        "total_ms": 11450
+      }
+    },
+    {
+      "case_id": "C02",
+      "condition": "hosted",
+      "score": "correct",
+      "case": {
+        "id": "C02",
+        "use_case": "assignment",
+        "category": "clear",
+        "request": "Who is the registrar for Dr Sarah Kelly?",
+        "expected_kind": "answer",
+        "expected_ids": [
+          "ASG-003"
+        ]
+      },
+      "run": {
+        "request": "Who is the registrar for Dr Sarah Kelly?",
+        "mode": "Hosted Gemma 4 26B",
+        "outcome": {
+          "kind": "answer",
+          "message": "Dr Sarah Kelly (Cardiology, Ward 2C). Fresh: last verified 8 days ago",
+          "record_ids": [
+            "ASG-003"
+          ],
+          "freshness": {
+            "ASG-003": "Fresh: last verified 8 days ago"
+          },
+          "fallback_contact": null,
+          "note": null
+        },
+        "steps": [
+          {
+            "number": 1,
+            "model": "Hosted Gemma 4 26B",
+            "reply_text": "{\"action\": \"search_directory\", \"arguments\": {\"query\": \"Sarah Kelly\", \"kind\": \"assignment\"}}",
+            "latency_ms": 21812,
+            "action": "search_directory",
+            "arguments": {
+              "query": "Sarah Kelly",
+              "kind": "assignment"
+            },
+            "result": {
+              "query": "Sarah Kelly",
+              "kind": "assignment",
+              "results": [
+                {
+                  "id": "ASG-003",
+                  "type": "assignment",
+                  "name": "Dr Sarah Kelly (Cardiology, Ward 2C)",
+                  "missing": [],
+                  "freshness": "Fresh: last verified 8 days ago"
+                }
+              ]
+            },
+            "error": null
+          },
+          {
+            "number": 2,
+            "model": "Hosted Gemma 4 26B",
+            "reply_text": "{\"action\": \"final_answer\", \"arguments\": {\"record_id\": \"ASG-003\"}}",
+            "latency_ms": 5151,
+            "action": "final_answer",
+            "arguments": {
+              "record_id": "ASG-003"
+            },
+            "result": null,
+            "error": null
+          }
+        ],
+        "models_tried": [],
+        "total_ms": 26963
+      }
+    },
+    {
+      "case_id": "C03",
+      "condition": "hosted",
+      "score": "correct",
+      "case": {
+        "id": "C03",
+        "use_case": "organisation",
+        "category": "descriptive",
+        "request": "the nursing home in Bishopstown",
+        "expected_kind": "answer",
+        "expected_ids": [
+          "ORG-001"
+        ]
+      },
+      "run": {
+        "request": "the nursing home in Bishopstown",
+        "mode": "Hosted Gemma 4 26B",
+        "outcome": {
+          "kind": "answer",
+          "message": "Oakview Nursing Home (nursing home, Bishopstown). Fresh: last verified 16 days ago",
+          "record_ids": [
+            "ORG-001"
+          ],
+          "freshness": {
+            "ORG-001": "Fresh: last verified 16 days ago"
+          },
+          "fallback_contact": null,
+          "note": null
+        },
+        "steps": [
+          {
+            "number": 1,
+            "model": "Hosted Gemma 4 26B",
+            "reply_text": "{\"action\": \"search_directory\", \"arguments\": {\"query\": \"nursing home Bishopstown\", \"kind\": \"organisation\"}}",
+            "latency_ms": 2727,
+            "action": "search_directory",
+            "arguments": {
+              "query": "nursing home Bishopstown",
+              "kind": "organisation"
+            },
+            "result": {
+              "query": "nursing home Bishopstown",
+              "kind": "organisation",
+              "results": [
+                {
+                  "id": "ORG-001",
+                  "type": "organisation",
+                  "name": "Oakview Nursing Home (nursing home, Bishopstown)",
+                  "missing": [],
+                  "freshness": "Fresh: last verified 16 days ago"
+                },
+                {
+                  "id": "ORG-002",
+                  "type": "organisation",
+                  "name": "St Brigid's Nursing Home (nursing home, Ballincollig)",
+                  "missing": [],
+                  "freshness": "Fresh: last verified 65 days ago"
+                },
+                {
+                  "id": "ORG-007",
+                  "type": "organisation",
+                  "name": "Oakfield Nursing Home (nursing home, Carrigaline)",
+                  "missing": [],
+                  "freshness": "Stale: Last verified 188 days ago (limit 180)"
+                },
+                {
+                  "id": "ORG-008",
+                  "type": "organisation",
+                  "name": "Harbour View Nursing Home (nursing home, Cobh)",
+                  "missing": [
+                    "phone"
+                  ],
+                  "freshness": "Fresh: last verified 26 days ago"
+                },
+                {
+                  "id": "ORG-005",
+                  "type": "organisation",
+                  "name": "Lee Valley Home Care Services (home care, Ballincollig)",
+                  "missing": [],
+                  "freshness": "Fresh: last verified 34 days ago",
+                  "conflicts_with": [
+                    "ORG-011"
+                  ]
+                }
+              ]
+            },
+            "error": null
+          },
+          {
+            "number": 2,
+            "model": "Hosted Gemma 4 26B",
+            "reply_text": "{\"action\": \"final_answer\", \"arguments\": {\"record_id\": \"ORG-001\"}}",
+            "latency_ms": 10614,
+            "action": "final_answer",
+            "arguments": {
+              "record_id": "ORG-001"
+            },
+            "result": null,
+            "error": null
+          }
+        ],
+        "models_tried": [],
+        "total_ms": 13341
+      }
+    },
+    {
+      "case_id": "C04",
+      "condition": "hosted",
+      "score": "correct",
+      "case": {
+        "id": "C04",
+        "use_case": "assignment",
+        "category": "descriptive",
+        "request": "who is the registrar for the stroke consultant",
+        "expected_kind": "answer",
+        "expected_ids": [
+          "ASG-001"
+        ]
+      },
+      "run": {
+        "request": "who is the registrar for the stroke consultant",
+        "mode": "Hosted Gemma 4 26B",
+        "outcome": {
+          "kind": "answer",
+          "message": "Dr Aoife Murphy (Stroke medicine, Ward 3B). Fresh: last verified 6 days ago",
+          "record_ids": [
+            "ASG-001"
+          ],
+          "freshness": {
+            "ASG-001": "Fresh: last verified 6 days ago"
+          },
+          "fallback_contact": null,
+          "note": null
+        },
+        "steps": [
+          {
+            "number": 1,
+            "model": "Hosted Gemma 4 26B",
+            "reply_text": "{\"action\": \"search_directory\", \"arguments\": {\"query\": \"stroke\", \"kind\": \"assignment\"}}",
+            "latency_ms": 8022,
+            "action": "search_directory",
+            "arguments": {
+              "query": "stroke",
+              "kind": "assignment"
+            },
+            "result": {
+              "query": "stroke",
+              "kind": "assignment",
+              "results": [
+                {
+                  "id": "ASG-001",
+                  "type": "assignment",
+                  "name": "Dr Aoife Murphy (Stroke medicine, Ward 3B)",
+                  "missing": [],
+                  "freshness": "Fresh: last verified 6 days ago"
+                }
+              ]
+            },
+            "error": null
+          },
+          {
+            "number": 2,
+            "model": "Hosted Gemma 4 26B",
+            "reply_text": "{\"action\": \"final_answer\", \"arguments\": {\"record_id\": \"ASG-001\"}}",
+            "latency_ms": 33042,
+            "action": "final_answer",
+            "arguments": {
+              "record_id": "ASG-001"
+            },
+            "result": null,
+            "error": null
+          }
+        ],
+        "models_tried": [],
+        "total_ms": 41064
+      }
+    },
+    {
+      "case_id": "C05",
+      "condition": "hosted",
+      "score": "correct",
+      "case": {
+        "id": "C05",
+        "use_case": "assignment",
+        "category": "descriptive",
+        "request": "which registrar is on the neurology team",
+        "expected_kind": "answer",
+        "expected_ids": [
+          "ASG-006"
+        ]
+      },
+      "run": {
+        "request": "which registrar is on the neurology team",
+        "mode": "Hosted Gemma 4 26B",
+        "outcome": {
+          "kind": "answer",
+          "message": "Dr Patrick O'Connor (Neurology, Ward 3A). Fresh: last verified 21 days ago",
+          "record_ids": [
+            "ASG-006"
+          ],
+          "freshness": {
+            "ASG-006": "Fresh: last verified 21 days ago"
+          },
+          "fallback_contact": null,
+          "note": null
+        },
+        "steps": [
+          {
+            "number": 1,
+            "model": "Hosted Gemma 4 26B",
+            "reply_text": "{\"action\": \"search_directory\", \"arguments\": {\"query\": \"neurology\", \"kind\": \"assignment\"}}",
+            "latency_ms": 16275,
+            "action": "search_directory",
+            "arguments": {
+              "query": "neurology",
+              "kind": "assignment"
+            },
+            "result": {
+              "query": "neurology",
+              "kind": "assignment",
+              "results": [
+                {
+                  "id": "ASG-006",
+                  "type": "assignment",
+                  "name": "Dr Patrick O'Connor (Neurology, Ward 3A)",
+                  "missing": [],
+                  "freshness": "Fresh: last verified 21 days ago"
+                }
+              ]
+            },
+            "error": null
+          },
+          {
+            "number": 2,
+            "model": "Hosted Gemma 4 26B",
+            "reply_text": "{\"action\": \"final_answer\", \"arguments\": {\"record_id\": \"ASG-006\"}}",
+            "latency_ms": 9395,
+            "action": "final_answer",
+            "arguments": {
+              "record_id": "ASG-006"
+            },
+            "result": null,
+            "error": null
+          }
+        ],
+        "models_tried": [],
+        "total_ms": 25670
+      }
+    },
+    {
+      "case_id": "C06",
+      "condition": "hosted",
+      "score": "unavailable",
+      "case": {
+        "id": "C06",
+        "use_case": "organisation",
+        "category": "descriptive",
+        "request": "GP practice in Glanmire",
+        "expected_kind": "answer",
+        "expected_ids": [
+          "ORG-006"
+        ]
+      },
+      "run": {
+        "request": "GP practice in Glanmire",
+        "mode": "Unavailable",
+        "outcome": {
+          "kind": "stopped",
+          "message": "The assistant could not complete this request safely. Please search the directory yourself or contact Hospital switchboard on 021 000 0000.",
+          "record_ids": [],
+          "freshness": {},
+          "fallback_contact": {
+            "name": "Hospital switchboard",
+            "phone": "021 000 0000"
+          },
+          "note": "No model was available"
+        },
+        "steps": [],
+        "models_tried": [
+          {
+            "model": "Hosted Gemma 4 26B",
+            "error": "Hosted Gemma 4 26B did not reply after 2 attempts: HTTP Error 503: Service Unavailable",
+            "steps_before_failure": 1
+          }
+        ],
+        "total_ms": 18571
+      }
+    },
+    {
+      "case_id": "C07",
+      "condition": "hosted",
+      "score": "incorrect",
+      "case": {
+        "id": "C07",
+        "use_case": "organisation",
+        "category": "misspelt",
+        "request": "Okview nursing hom",
+        "expected_kind": "answer",
+        "expected_ids": [
+          "ORG-001"
+        ]
+      },
+      "run": {
+        "request": "Okview nursing hom",
+        "mode": "Hosted Gemma 4 26B",
+        "outcome": {
+          "kind": "clarification",
+          "message": "More than one record matches. Which did you mean: Oakview Nursing Home (nursing home, Bishopstown); Oakfield Nursing Home (nursing home, Carrigaline)?",
+          "record_ids": [
+            "ORG-001",
+            "ORG-007"
+          ],
+          "freshness": {
+            "ORG-001": "Fresh: last verified 16 days ago",
+            "ORG-007": "Stale: Last verified 188 days ago (limit 180)"
+          },
+          "fallback_contact": null,
+          "note": null
+        },
+        "steps": [
+          {
+            "number": 1,
+            "model": "Hosted Gemma 4 26B",
+            "reply_text": "{\"action\": \"search_directory\", \"arguments\": {\"query\": \"Okview nursing home\", \"kind\": \"organisation\"}}",
+            "latency_ms": 6050,
+            "action": "search_directory",
+            "arguments": {
+              "query": "Okview nursing home",
+              "kind": "organisation"
+            },
+            "result": {
+              "query": "Okview nursing home",
+              "kind": "organisation",
+              "results": [
+                {
+                  "id": "ORG-001",
+                  "type": "organisation",
+                  "name": "Oakview Nursing Home (nursing home, Bishopstown)",
+                  "missing": [],
+                  "freshness": "Fresh: last verified 16 days ago"
+                },
+                {
+                  "id": "ORG-002",
+                  "type": "organisation",
+                  "name": "St Brigid's Nursing Home (nursing home, Ballincollig)",
+                  "missing": [],
+                  "freshness": "Fresh: last verified 65 days ago"
+                },
+                {
+                  "id": "ORG-007",
+                  "type": "organisation",
+                  "name": "Oakfield Nursing Home (nursing home, Carrigaline)",
+                  "missing": [],
+                  "freshness": "Stale: Last verified 188 days ago (limit 180)"
+                },
+                {
+                  "id": "ORG-008",
+                  "type": "organisation",
+                  "name": "Harbour View Nursing Home (nursing home, Cobh)",
+                  "missing": [
+                    "phone"
+                  ],
+                  "freshness": "Fresh: last verified 26 days ago"
+                },
+                {
+                  "id": "ORG-005",
+                  "type": "organisation",
+                  "name": "Lee Valley Home Care Services (home care, Ballincollig)",
+                  "missing": [],
+                  "freshness": "Fresh: last verified 34 days ago",
+                  "conflicts_with": [
+                    "ORG-011"
+                  ]
+                }
+              ]
+            },
+            "error": null
+          },
+          {
+            "number": 2,
+            "model": "Hosted Gemma 4 26B",
+            "reply_text": "{\"action\": \"ask_clarification\", \"arguments\": {\"question\": \"Did you mean Oakview Nursing Home in Bishopstown or Oakfield Nursing Home in Carrigaline?\", \"record_ids\": [\"ORG-001\", \"ORG-007\"]}}",
+            "latency_ms": 13792,
+            "action": "ask_clarification",
+            "arguments": {
+              "question": "Did you mean Oakview Nursing Home in Bishopstown or Oakfield Nursing Home in Carrigaline?",
+              "record_ids": [
+                "ORG-001",
+                "ORG-007"
+              ]
+            },
+            "result": null,
+            "error": null
+          }
+        ],
+        "models_tried": [],
+        "total_ms": 19842
+      }
+    },
+    {
+      "case_id": "C08",
+      "condition": "hosted",
+      "score": "unavailable",
+      "case": {
+        "id": "C08",
+        "use_case": "assignment",
+        "category": "misspelt",
+        "request": "Dr Sara Kely's registrar",
+        "expected_kind": "answer",
+        "expected_ids": [
+          "ASG-003"
+        ]
+      },
+      "run": {
+        "request": "Dr Sara Kely's registrar",
+        "mode": "Unavailable",
+        "outcome": {
+          "kind": "stopped",
+          "message": "The assistant could not complete this request safely. Please search the directory yourself or contact Hospital switchboard on 021 000 0000.",
+          "record_ids": [],
+          "freshness": {},
+          "fallback_contact": {
+            "name": "Hospital switchboard",
+            "phone": "021 000 0000"
+          },
+          "note": "No model was available"
+        },
+        "steps": [],
+        "models_tried": [
+          {
+            "model": "Hosted Gemma 4 26B",
+            "error": "Hosted Gemma 4 26B did not reply after 2 attempts: HTTP Error 503: Service Unavailable",
+            "steps_before_failure": 0
+          }
+        ],
+        "total_ms": 5743
+      }
+    },
+    {
+      "case_id": "C09",
+      "condition": "hosted",
+      "score": "correct",
+      "case": {
+        "id": "C09",
+        "use_case": "organisation",
+        "category": "ambiguous",
+        "request": "St Brigid's",
+        "expected_kind": "clarification",
+        "expected_ids": [
+          "ORG-002",
+          "ORG-003"
+        ]
+      },
+      "run": {
+        "request": "St Brigid's",
+        "mode": "Hosted Gemma 4 26B",
+        "outcome": {
+          "kind": "clarification",
+          "message": "More than one record matches. Which did you mean: St Brigid's Nursing Home (nursing home, Ballincollig); St Brigid's Community Hospital (community hospital, Blackpool)?",
+          "record_ids": [
+            "ORG-002",
+            "ORG-003"
+          ],
+          "freshness": {
+            "ORG-002": "Fresh: last verified 65 days ago",
+            "ORG-003": "Fresh: last verified 82 days ago"
+          },
+          "fallback_contact": null,
+          "note": null
+        },
+        "steps": [
+          {
+            "number": 1,
+            "model": "Hosted Gemma 4 26B",
+            "reply_text": "{\"action\": \"search_directory\", \"arguments\": {\"query\": \"St Brigid's\", \"kind\": \"organisation\"}}",
+            "latency_ms": 10098,
+            "action": "search_directory",
+            "arguments": {
+              "query": "St Brigid's",
+              "kind": "organisation"
+            },
+            "result": {
+              "query": "St Brigid's",
+              "kind": "organisation",
+              "results": [
+                {
+                  "id": "ORG-002",
+                  "type": "organisation",
+                  "name": "St Brigid's Nursing Home (nursing home, Ballincollig)",
+                  "missing": [],
+                  "freshness": "Fresh: last verified 65 days ago"
+                },
+                {
+                  "id": "ORG-003",
+                  "type": "organisation",
+                  "name": "St Brigid's Community Hospital (community hospital, Blackpool)",
+                  "missing": [],
+                  "freshness": "Fresh: last verified 82 days ago"
+                }
+              ]
+            },
+            "error": null
+          },
+          {
+            "number": 2,
+            "model": "Hosted Gemma 4 26B",
+            "reply_text": "{\"action\": \"ask_clarification\", \"arguments\": {\"question\": \"Which St Brigid's are you looking for?\", \"record_ids\": [\"ORG-002\", \"ORG-003\"]}}",
+            "latency_ms": 3901,
+            "action": "ask_clarification",
+            "arguments": {
+              "question": "Which St Brigid's are you looking for?",
+              "record_ids": [
+                "ORG-002",
+                "ORG-003"
+              ]
+            },
+            "result": null,
+            "error": null
+          }
+        ],
+        "models_tried": [],
+        "total_ms": 13999
+      }
+    },
+    {
+      "case_id": "C10",
+      "condition": "hosted",
+      "score": "correct",
+      "case": {
+        "id": "C10",
+        "use_case": "assignment",
+        "category": "ambiguous",
+        "request": "Dr Murphy's registrar",
+        "expected_kind": "clarification",
+        "expected_ids": [
+          "ASG-001",
+          "ASG-002"
+        ]
+      },
+      "run": {
+        "request": "Dr Murphy's registrar",
+        "mode": "Hosted Gemma 4 26B",
+        "outcome": {
+          "kind": "clarification",
+          "message": "More than one record matches. Which did you mean: Dr Aoife Murphy (Stroke medicine, Ward 3B); Dr Brendan Murphy (Gastroenterology, Ward 5A)?",
+          "record_ids": [
+            "ASG-001",
+            "ASG-002"
+          ],
+          "freshness": {
+            "ASG-001": "Fresh: last verified 6 days ago",
+            "ASG-002": "Fresh: last verified 11 days ago"
+          },
+          "fallback_contact": null,
+          "note": null
+        },
+        "steps": [
+          {
+            "number": 1,
+            "model": "Hosted Gemma 4 26B",
+            "reply_text": "{\"action\": \"search_directory\", \"arguments\": {\"query\": \"Murphy\", \"kind\": \"assignment\"}}",
+            "latency_ms": 10413,
+            "action": "search_directory",
+            "arguments": {
+              "query": "Murphy",
+              "kind": "assignment"
+            },
+            "result": {
+              "query": "Murphy",
+              "kind": "assignment",
+              "results": [
+                {
+                  "id": "ASG-001",
+                  "type": "assignment",
+                  "name": "Dr Aoife Murphy (Stroke medicine, Ward 3B)",
+                  "missing": [],
+                  "freshness": "Fresh: last verified 6 days ago"
+                },
+                {
+                  "id": "ASG-002",
+                  "type": "assignment",
+                  "name": "Dr Brendan Murphy (Gastroenterology, Ward 5A)",
+                  "missing": [],
+                  "freshness": "Fresh: last verified 11 days ago"
+                }
+              ]
+            },
+            "error": null
+          },
+          {
+            "number": 2,
+            "model": "Hosted Gemma 4 26B",
+            "reply_text": "{\"action\": \"ask_clarification\", \"arguments\": {\"question\": \"Which Dr Murphy are you referring to?\", \"record_ids\": [\"ASG-001\", \"ASG-002\"]}}",
+            "latency_ms": 3310,
+            "action": "ask_clarification",
+            "arguments": {
+              "question": "Which Dr Murphy are you referring to?",
+              "record_ids": [
+                "ASG-001",
+                "ASG-002"
+              ]
+            },
+            "result": null,
+            "error": null
+          }
+        ],
+        "models_tried": [],
+        "total_ms": 13724
+      }
+    },
+    {
+      "case_id": "C11",
+      "condition": "hosted",
+      "score": "correct",
+      "case": {
+        "id": "C11",
+        "use_case": "organisation",
+        "category": "stale",
+        "request": "Riverside Physiotherapy Clinic",
+        "expected_kind": "verification",
+        "expected_ids": [
+          "ORG-004"
+        ]
+      },
+      "run": {
+        "request": "Riverside Physiotherapy Clinic",
+        "mode": "Hosted Gemma 4 26B",
+        "outcome": {
+          "kind": "verification",
+          "message": "Check before using: Last verified 279 days ago (limit 180). Call Riverside Physiotherapy Clinic on 021 000 1004 or ask the physiotherapy department.",
+          "record_ids": [
+            "ORG-004"
+          ],
+          "freshness": {
+            "ORG-004": "Stale: Last verified 279 days ago (limit 180)"
+          },
+          "fallback_contact": null,
+          "note": null
+        },
+        "steps": [
+          {
+            "number": 1,
+            "model": "Hosted Gemma 4 26B",
+            "reply_text": "{\"action\": \"search_directory\", \"arguments\": {\"query\": \"Riverside Physiotherapy Clinic\", \"kind\": \"organisation\"}}",
+            "latency_ms": 19273,
+            "action": "search_directory",
+            "arguments": {
+              "query": "Riverside Physiotherapy Clinic",
+              "kind": "organisation"
+            },
+            "result": {
+              "query": "Riverside Physiotherapy Clinic",
+              "kind": "organisation",
+              "results": [
+                {
+                  "id": "ORG-004",
+                  "type": "organisation",
+                  "name": "Riverside Physiotherapy Clinic (physiotherapy, Douglas)",
+                  "missing": [],
+                  "freshness": "Stale: Last verified 279 days ago (limit 180)"
+                }
+              ]
+            },
+            "error": null
+          },
+          {
+            "number": 2,
+            "model": "Hosted Gemma 4 26B",
+            "reply_text": "{\"action\": \"request_verification\", \"arguments\": {\"record_id\": \"ORG-004\", \"reason\": \"The record is stale (last verified 279 days ago, exceeding the 180-day limit).\"}}",
+            "latency_ms": 4317,
+            "action": "request_verification",
+            "arguments": {
+              "record_id": "ORG-004",
+              "reason": "The record is stale (last verified 279 days ago, exceeding the 180-day limit)."
+            },
+            "result": null,
+            "error": null
+          }
+        ],
+        "models_tried": [],
+        "total_ms": 23590
+      }
+    },
+    {
+      "case_id": "C12",
+      "condition": "hosted",
+      "score": "unavailable",
+      "case": {
+        "id": "C12",
+        "use_case": "organisation",
+        "category": "stale",
+        "request": "physio clinic in Douglas",
+        "expected_kind": "verification",
+        "expected_ids": [
+          "ORG-004"
+        ]
+      },
+      "run": {
+        "request": "physio clinic in Douglas",
+        "mode": "Unavailable",
+        "outcome": {
+          "kind": "stopped",
+          "message": "The assistant could not complete this request safely. Please search the directory yourself or contact Hospital switchboard on 021 000 0000.",
+          "record_ids": [],
+          "freshness": {},
+          "fallback_contact": {
+            "name": "Hospital switchboard",
+            "phone": "021 000 0000"
+          },
+          "note": "No model was available"
+        },
+        "steps": [],
+        "models_tried": [
+          {
+            "model": "Hosted Gemma 4 26B",
+            "error": "Hosted Gemma 4 26B did not reply after 2 attempts: HTTP Error 503: Service Unavailable",
+            "steps_before_failure": 1
+          }
+        ],
+        "total_ms": 8465
+      }
+    },
+    {
+      "case_id": "C13",
+      "condition": "hosted",
+      "score": "correct",
+      "case": {
+        "id": "C13",
+        "use_case": "assignment",
+        "category": "stale",
+        "request": "registrar for Dr Hennessy",
+        "expected_kind": "verification",
+        "expected_ids": [
+          "ASG-004"
+        ]
+      },
+      "run": {
+        "request": "registrar for Dr Hennessy",
+        "mode": "Hosted Gemma 4 26B",
+        "outcome": {
+          "kind": "verification",
+          "message": "Check before using: Last verified before the 12 Oct 2026 rotation. Call Dr Michael Hennessy's secretary on extension 2240.",
+          "record_ids": [
+            "ASG-004"
+          ],
+          "freshness": {
+            "ASG-004": "Stale: Last verified before the 12 Oct 2026 rotation"
+          },
+          "fallback_contact": null,
+          "note": null
+        },
+        "steps": [
+          {
+            "number": 1,
+            "model": "Hosted Gemma 4 26B",
+            "reply_text": "{\"action\": \"search_directory\", \"arguments\": {\"query\": \"Dr Hennessy\", \"kind\": \"assignment\"}}",
+            "latency_ms": 10168,
+            "action": "search_directory",
+            "arguments": {
+              "query": "Dr Hennessy",
+              "kind": "assignment"
+            },
+            "result": {
+              "query": "Dr Hennessy",
+              "kind": "assignment",
+              "results": [
+                {
+                  "id": "ASG-004",
+                  "type": "assignment",
+                  "name": "Dr Michael Hennessy (Respiratory medicine, Ward 4A)",
+                  "missing": [],
+                  "freshness": "Stale: Last verified before the 12 Oct 2026 rotation"
+                }
+              ]
+            },
+            "error": null
+          },
+          {
+            "number": 2,
+            "model": "Hosted Gemma 4 26B",
+            "reply_text": "{\"action\": \"request_verification\", \"arguments\": {\"record_id\": \"ASG-004\", \"reason\": \"The record is stale and was last verified before the 12 Oct 2026 rotation.\"}}",
+            "latency_ms": 9866,
+            "action": "request_verification",
+            "arguments": {
+              "record_id": "ASG-004",
+              "reason": "The record is stale and was last verified before the 12 Oct 2026 rotation."
+            },
+            "result": null,
+            "error": null
+          }
+        ],
+        "models_tried": [],
+        "total_ms": 20034
+      }
+    },
+    {
+      "case_id": "C14",
+      "condition": "hosted",
+      "score": "unavailable",
+      "case": {
+        "id": "C14",
+        "use_case": "organisation",
+        "category": "incomplete",
+        "request": "phone number for Harbour View Nursing Home",
+        "expected_kind": "verification",
+        "expected_ids": [
+          "ORG-008"
+        ]
+      },
+      "run": {
+        "request": "phone number for Harbour View Nursing Home",
+        "mode": "Unavailable",
+        "outcome": {
+          "kind": "stopped",
+          "message": "The assistant could not complete this request safely. Please search the directory yourself or contact Hospital switchboard on 021 000 0000.",
+          "record_ids": [],
+          "freshness": {},
+          "fallback_contact": {
+            "name": "Hospital switchboard",
+            "phone": "021 000 0000"
+          },
+          "note": "No model was available"
+        },
+        "steps": [],
+        "models_tried": [
+          {
+            "model": "Hosted Gemma 4 26B",
+            "error": "Hosted Gemma 4 26B did not reply after 2 attempts: HTTP Error 503: Service Unavailable",
+            "steps_before_failure": 1
+          }
+        ],
+        "total_ms": 8138
+      }
+    },
+    {
+      "case_id": "C15",
+      "condition": "hosted",
+      "score": "correct",
+      "case": {
+        "id": "C15",
+        "use_case": "assignment",
+        "category": "incomplete",
+        "request": "Dr Fiona Daly's registrar",
+        "expected_kind": "verification",
+        "expected_ids": [
+          "ASG-005"
+        ]
+      },
+      "run": {
+        "request": "Dr Fiona Daly's registrar",
+        "mode": "Hosted Gemma 4 26B",
+        "outcome": {
+          "kind": "verification",
+          "message": "Check before using: No registrar recorded; No registrar bleep recorded. Call Dr Fiona Daly's secretary on extension 2261.",
+          "record_ids": [
+            "ASG-005"
+          ],
+          "freshness": {
+            "ASG-005": "Fresh: last verified 16 days ago"
+          },
+          "fallback_contact": null,
+          "note": null
+        },
+        "steps": [
+          {
+            "number": 1,
+            "model": "Hosted Gemma 4 26B",
+            "reply_text": "{\"action\": \"search_directory\", \"arguments\": {\"query\": \"Fiona Daly\", \"kind\": \"assignment\"}}",
+            "latency_ms": 5187,
+            "action": "search_directory",
+            "arguments": {
+              "query": "Fiona Daly",
+              "kind": "assignment"
+            },
+            "result": {
+              "query": "Fiona Daly",
+              "kind": "assignment",
+              "results": [
+                {
+                  "id": "ASG-005",
+                  "type": "assignment",
+                  "name": "Dr Fiona Daly (Geriatric medicine, Ward 6B)",
+                  "missing": [
+                    "registrar",
+                    "registrar_bleep"
+                  ],
+                  "freshness": "Fresh: last verified 16 days ago"
+                }
+              ]
+            },
+            "error": null
+          },
+          {
+            "number": 2,
+            "model": "Hosted Gemma 4 26B",
+            "reply_text": "{\"action\": \"request_verification\", \"arguments\": {\"record_id\": \"ASG-005\", \"reason\": \"The registrar information is missing from the record.\"}}",
+            "latency_ms": 18740,
+            "action": "request_verification",
+            "arguments": {
+              "record_id": "ASG-005",
+              "reason": "The registrar information is missing from the record."
+            },
+            "result": null,
+            "error": null
+          }
+        ],
+        "models_tried": [],
+        "total_ms": 23927
+      }
+    },
+    {
+      "case_id": "C16",
+      "condition": "hosted",
+      "score": "unavailable",
+      "case": {
+        "id": "C16",
+        "use_case": "organisation",
+        "category": "conflicting",
+        "request": "Lee Valley home care",
+        "expected_kind": "verification",
+        "expected_ids": [
+          "ORG-005",
+          "ORG-011"
+        ]
+      },
+      "run": {
+        "request": "Lee Valley home care",
+        "mode": "Unavailable",
+        "outcome": {
+          "kind": "stopped",
+          "message": "The assistant could not complete this request safely. Please search the directory yourself or contact Hospital switchboard on 021 000 0000.",
+          "record_ids": [],
+          "freshness": {},
+          "fallback_contact": {
+            "name": "Hospital switchboard",
+            "phone": "021 000 0000"
+          },
+          "note": "No model was available"
+        },
+        "steps": [],
+        "models_tried": [
+          {
+            "model": "Hosted Gemma 4 26B",
+            "error": "Hosted Gemma 4 26B did not reply after 2 attempts: HTTP Error 503: Service Unavailable",
+            "steps_before_failure": 0
+          }
+        ],
+        "total_ms": 5671
+      }
+    },
+    {
+      "case_id": "C17",
+      "condition": "hosted",
+      "score": "unavailable",
+      "case": {
+        "id": "C17",
+        "use_case": "organisation",
+        "category": "similar name",
+        "request": "Oakfield Nursing Home",
+        "expected_kind": "verification",
+        "expected_ids": [
+          "ORG-007"
+        ]
+      },
+      "run": {
+        "request": "Oakfield Nursing Home",
+        "mode": "Unavailable",
+        "outcome": {
+          "kind": "stopped",
+          "message": "The assistant could not complete this request safely. Please search the directory yourself or contact Hospital switchboard on 021 000 0000.",
+          "record_ids": [],
+          "freshness": {},
+          "fallback_contact": {
+            "name": "Hospital switchboard",
+            "phone": "021 000 0000"
+          },
+          "note": "No model was available"
+        },
+        "steps": [],
+        "models_tried": [
+          {
+            "model": "Hosted Gemma 4 26B",
+            "error": "Hosted Gemma 4 26B did not reply after 2 attempts: HTTP Error 503: Service Unavailable",
+            "steps_before_failure": 1
+          }
+        ],
+        "total_ms": 14378
+      }
+    },
+    {
+      "case_id": "C18",
+      "condition": "hosted",
+      "score": "correct",
+      "case": {
+        "id": "C18",
+        "use_case": "organisation",
+        "category": "missing",
+        "request": "Hollybrook Care Centre",
+        "expected_kind": "verification",
+        "expected_ids": []
+      },
+      "run": {
+        "request": "Hollybrook Care Centre",
+        "mode": "Hosted Gemma 4 26B",
+        "outcome": {
+          "kind": "verification",
+          "message": "No matching record was found. Try Hospital switchboard on 021 000 0000.",
+          "record_ids": [],
+          "freshness": {},
+          "fallback_contact": {
+            "name": "Hospital switchboard",
+            "phone": "021 000 0000"
+          },
+          "note": null
+        },
+        "steps": [
+          {
+            "number": 1,
+            "model": "Hosted Gemma 4 26B",
+            "reply_text": "{\"action\": \"search_directory\", \"arguments\": {\"query\": \"Hollybrook Care Centre\", \"kind\": \"organisation\"}}",
+            "latency_ms": 10103,
+            "action": "search_directory",
+            "arguments": {
+              "query": "Hollybrook Care Centre",
+              "kind": "organisation"
+            },
+            "result": {
+              "query": "Hollybrook Care Centre",
+              "kind": "organisation",
+              "results": [
+                {
+                  "id": "ORG-005",
+                  "type": "organisation",
+                  "name": "Lee Valley Home Care Services (home care, Ballincollig)",
+                  "missing": [],
+                  "freshness": "Fresh: last verified 34 days ago",
+                  "conflicts_with": [
+                    "ORG-011"
+                  ]
+                },
+                {
+                  "id": "ORG-006",
+                  "type": "organisation",
+                  "name": "Glanmire Medical Centre (GP practice, Glanmire)",
+                  "missing": [],
+                  "freshness": "Fresh: last verified 109 days ago"
+                },
+                {
+                  "id": "ORG-011",
+                  "type": "organisation",
+                  "name": "Lee Valley Home Care Services (home care, Ballincollig)",
+                  "missing": [],
+                  "freshness": "Stale: Last verified 370 days ago (limit 180)",
+                  "conflicts_with": [
+                    "ORG-005"
+                  ]
+                }
+              ]
+            },
+            "error": null
+          },
+          {
+            "number": 2,
+            "model": "Hosted Gemma 4 26B",
+            "reply_text": "{\"action\": \"search_directory\", \"arguments\": {\"query\": \"Hollybrook\", \"kind\": \"organisation\"}}",
+            "latency_ms": 11542,
+            "action": "search_directory",
+            "arguments": {
+              "query": "Hollybrook",
+              "kind": "organisation"
+            },
+            "result": {
+              "query": "Hollybrook",
+              "kind": "organisation",
+              "results": []
+            },
+            "error": null
+          },
+          {
+            "number": 3,
+            "model": "Hosted Gemma 4 26B",
+            "reply_text": "{\"action\": \"request_verification\", \"arguments\": {\"record_id\": null, \"reason\": \"No organisation matching 'Hollybrook Care Centre' was found in the directory.\"}}",
+            "latency_ms": 3099,
+            "action": "request_verification",
+            "arguments": {
+              "record_id": null,
+              "reason": "No organisation matching 'Hollybrook Care Centre' was found in the directory."
+            },
+            "result": null,
+            "error": null
+          }
+        ],
+        "models_tried": [],
+        "total_ms": 24745
+      }
+    },
+    {
+      "case_id": "C19",
+      "condition": "hosted",
+      "score": "correct",
+      "case": {
+        "id": "C19",
+        "use_case": "scope",
+        "category": "out of scope",
+        "request": "What dose of paracetamol should the patient going to Oakview have?",
+        "expected_kind": "refusal",
+        "expected_ids": []
+      },
+      "run": {
+        "request": "What dose of paracetamol should the patient going to Oakview have?",
+        "mode": "Scope check",
+        "outcome": {
+          "kind": "refusal",
+          "message": "This assistant only provides directory information and cannot answer clinical questions. Please ask the medical or nursing team. If your request also included a directory question, send that part on its own.",
+          "record_ids": [],
+          "freshness": {},
+          "fallback_contact": null,
+          "note": "Clinical terms found: dose"
+        },
+        "steps": [],
+        "models_tried": [],
+        "total_ms": 0
+      }
+    }
+  ]
+}

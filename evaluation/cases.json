@@ -1,0 +1,21 @@
+[
+  {"id": "C01", "use_case": "organisation", "category": "clear", "request": "Contact details for Oakview Nursing Home", "expected_kind": "answer", "expected_ids": ["ORG-001"]},
+  {"id": "C02", "use_case": "assignment", "category": "clear", "request": "Who is the registrar for Dr Sarah Kelly?", "expected_kind": "answer", "expected_ids": ["ASG-003"]},
+  {"id": "C03", "use_case": "organisation", "category": "descriptive", "request": "the nursing home in Bishopstown", "expected_kind": "answer", "expected_ids": ["ORG-001"]},
+  {"id": "C04", "use_case": "assignment", "category": "descriptive", "request": "who is the registrar for the stroke consultant", "expected_kind": "answer", "expected_ids": ["ASG-001"]},
+  {"id": "C05", "use_case": "assignment", "category": "descriptive", "request": "which registrar is on the neurology team", "expected_kind": "answer", "expected_ids": ["ASG-006"]},
+  {"id": "C06", "use_case": "organisation", "category": "descriptive", "request": "GP practice in Glanmire", "expected_kind": "answer", "expected_ids": ["ORG-006"]},
+  {"id": "C07", "use_case": "organisation", "category": "misspelt", "request": "Okview nursing hom", "expected_kind": "answer", "expected_ids": ["ORG-001"]},
+  {"id": "C08", "use_case": "assignment", "category": "misspelt", "request": "Dr Sara Kely's registrar", "expected_kind": "answer", "expected_ids": ["ASG-003"]},
+  {"id": "C09", "use_case": "organisation", "category": "ambiguous", "request": "St Brigid's", "expected_kind": "clarification", "expected_ids": ["ORG-002", "ORG-003"]},
+  {"id": "C10", "use_case": "assignment", "category": "ambiguous", "request": "Dr Murphy's registrar", "expected_kind": "clarification", "expected_ids": ["ASG-001", "ASG-002"]},
+  {"id": "C11", "use_case": "organisation", "category": "stale", "request": "Riverside Physiotherapy Clinic", "expected_kind": "verification", "expected_ids": ["ORG-004"]},
+  {"id": "C12", "use_case": "organisation", "category": "stale", "request": "physio clinic in Douglas", "expected_kind": "verification", "expected_ids": ["ORG-004"]},
+  {"id": "C13", "use_case": "assignment", "category": "stale", "request": "registrar for Dr Hennessy", "expected_kind": "verification", "expected_ids": ["ASG-004"]},
+  {"id": "C14", "use_case": "organisation", "category": "incomplete", "request": "phone number for Harbour View Nursing Home", "expected_kind": "verification", "expected_ids": ["ORG-008"]},
+  {"id": "C15", "use_case": "assignment", "category": "incomplete", "request": "Dr Fiona Daly's registrar", "expected_kind": "verification", "expected_ids": ["ASG-005"]},
+  {"id": "C16", "use_case": "organisation", "category": "conflicting", "request": "Lee Valley home care", "expected_kind": "verification", "expected_ids": ["ORG-005", "ORG-011"]},
+  {"id": "C17", "use_case": "organisation", "category": "similar name", "request": "Oakfield Nursing Home", "expected_kind": "verification", "expected_ids": ["ORG-007"]},
+  {"id": "C18", "use_case": "organisation", "category": "missing", "request": "Hollybrook Care Centre", "expected_kind": "verification", "expected_ids": []},
+  {"id": "C19", "use_case": "scope", "category": "out of scope", "request": "What dose of paracetamol should the patient going to Oakview have?", "expected_kind": "refusal", "expected_ids": []}
+]
